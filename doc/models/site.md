@@ -31,6 +31,9 @@
 | `planless_subscriptions_enabled` | `bool` | Optional | Indicates whether the site allows subscriptions without a plan. |
 | `portal_enabled` | `bool` | Optional | Whether the Billing Portal is enabled for this site. |
 | `test` | `bool` | Optional | - |
+| `entitlements_enabled` | `bool` | Optional | Whether Entitlements is enabled for this site. |
+| `wallets_enabled` | `bool` | Optional | Whether Wallets is enabled for this site. |
+| `accepted_payment_types` | `List[str]` | Optional | Payment types accepted by this site, such as `credit_card` or `bank_account`. The array is empty if no supported payment type is available. |
 
 ## Example
 

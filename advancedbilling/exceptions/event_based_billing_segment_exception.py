@@ -9,8 +9,8 @@ from advancedbilling.api_helper import APIHelper
 from advancedbilling.exceptions.api_exception import (
     APIException,
 )
-from advancedbilling.models.event_based_billing_segment_error import (
-    EventBasedBillingSegmentError,
+from advancedbilling.models.event_based_billing_segment_error_details import (
+    EventBasedBillingSegmentErrorDetails,
 )
 
 
@@ -39,7 +39,7 @@ class EventBasedBillingSegmentException(APIException):
 
         """
         self.errors =\
-            EventBasedBillingSegmentError.from_dictionary(
+            EventBasedBillingSegmentErrorDetails.from_dictionary(
                 dictionary.get("errors"))\
                 if dictionary.get("errors") else None
 

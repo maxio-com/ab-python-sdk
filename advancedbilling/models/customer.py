@@ -79,6 +79,14 @@ class Customer(object):
             Branding Theme is used when a subscription does not have its own
             subscription-level Branding Theme.  Available only when Branding Themes
             are enabled for the site.
+        electronic_address_kind (str): The kind of electronic address held by the
+            customer, such as `ovt_fi` or `addressing_line_fr`. Returned as `null`
+            when the customer has no electronic address.
+        electronic_address_value (str): The customer's electronic address identifier
+            value. Returned as `null` when the customer has no electronic address.
+        autopay_enrollment (str): The customer's autopay enrollment mode: `disabled`,
+            `manual_enroll`, or `auto_enroll`. Returned as `null` when no mode is
+            set. This field is omitted on sites without invoice-centric billing.
         additional_properties (Dict[str, object]): The additional properties for the
             model.
 
@@ -122,6 +130,9 @@ class Customer(object):
         "default_auto_renewal_profile_id": "default_auto_renewal_profile_id",
         "maxioid": "maxioid",
         "branding_theme_id": "branding_theme_id",
+        "electronic_address_kind": "electronic_address_kind",
+        "electronic_address_value": "electronic_address_value",
+        "autopay_enrollment": "autopay_enrollment",
     }
 
     _optionals = [
@@ -161,6 +172,9 @@ class Customer(object):
         "default_auto_renewal_profile_id",
         "maxioid",
         "branding_theme_id",
+        "electronic_address_kind",
+        "electronic_address_value",
+        "autopay_enrollment",
     ]
 
     _nullables = [
@@ -192,6 +206,9 @@ class Customer(object):
         "default_auto_renewal_profile_id",
         "maxioid",
         "branding_theme_id",
+        "electronic_address_kind",
+        "electronic_address_value",
+        "autopay_enrollment",
     ]
 
     def __init__(
@@ -232,6 +249,9 @@ class Customer(object):
         default_auto_renewal_profile_id=APIHelper.SKIP,
         maxioid=APIHelper.SKIP,
         branding_theme_id=APIHelper.SKIP,
+        electronic_address_kind=APIHelper.SKIP,
+        electronic_address_value=APIHelper.SKIP,
+        autopay_enrollment=APIHelper.SKIP,
         additional_properties=None):
         """Initialize a Customer instance."""
         # Initialize members of the class
@@ -322,6 +342,12 @@ class Customer(object):
             self.maxioid = maxioid
         if branding_theme_id is not APIHelper.SKIP:
             self.branding_theme_id = branding_theme_id
+        if electronic_address_kind is not APIHelper.SKIP:
+            self.electronic_address_kind = electronic_address_kind
+        if electronic_address_value is not APIHelper.SKIP:
+            self.electronic_address_value = electronic_address_value
+        if autopay_enrollment is not APIHelper.SKIP:
+            self.autopay_enrollment = autopay_enrollment
 
         # Add additional model properties to the instance
         if additional_properties is None:
@@ -497,6 +523,18 @@ class Customer(object):
             dictionary.get("branding_theme_id")\
             if "branding_theme_id" in dictionary.keys()\
                 else APIHelper.SKIP
+        electronic_address_kind =\
+            dictionary.get("electronic_address_kind")\
+            if "electronic_address_kind" in dictionary.keys()\
+                else APIHelper.SKIP
+        electronic_address_value =\
+            dictionary.get("electronic_address_value")\
+            if "electronic_address_value" in dictionary.keys()\
+                else APIHelper.SKIP
+        autopay_enrollment =\
+            dictionary.get("autopay_enrollment")\
+            if "autopay_enrollment" in dictionary.keys()\
+                else APIHelper.SKIP
 
         # Clean out expected properties from dictionary
         additional_properties =\
@@ -539,6 +577,9 @@ class Customer(object):
                    default_auto_renewal_profile_id,
                    maxioid,
                    branding_theme_id,
+                   electronic_address_kind,
+                   electronic_address_value,
+                   autopay_enrollment,
                    additional_properties)
 
     @classmethod
@@ -744,6 +785,21 @@ class Customer(object):
             if hasattr(self, "branding_theme_id")
             else None
         )
+        _electronic_address_kind=(
+            self.electronic_address_kind
+            if hasattr(self, "electronic_address_kind")
+            else None
+        )
+        _electronic_address_value=(
+            self.electronic_address_value
+            if hasattr(self, "electronic_address_value")
+            else None
+        )
+        _autopay_enrollment=(
+            self.autopay_enrollment
+            if hasattr(self, "autopay_enrollment")
+            else None
+        )
         _additional_properties=self.additional_properties
         return (
             f"{self.__class__.__name__}("
@@ -783,6 +839,9 @@ class Customer(object):
             f"default_auto_renewal_profile_id={_default_auto_renewal_profile_id!r}, "
             f"maxioid={_maxioid!r}, "
             f"branding_theme_id={_branding_theme_id!r}, "
+            f"electronic_address_kind={_electronic_address_kind!r}, "
+            f"electronic_address_value={_electronic_address_value!r}, "
+            f"autopay_enrollment={_autopay_enrollment!r}, "
             f"additional_properties={_additional_properties!r}, "
             f")"
         )
@@ -969,6 +1028,21 @@ class Customer(object):
             if hasattr(self, "branding_theme_id")
             else None
         )
+        _electronic_address_kind=(
+            self.electronic_address_kind
+            if hasattr(self, "electronic_address_kind")
+            else None
+        )
+        _electronic_address_value=(
+            self.electronic_address_value
+            if hasattr(self, "electronic_address_value")
+            else None
+        )
+        _autopay_enrollment=(
+            self.autopay_enrollment
+            if hasattr(self, "autopay_enrollment")
+            else None
+        )
         _additional_properties=self.additional_properties
         return (
             f"{self.__class__.__name__}("
@@ -1008,6 +1082,9 @@ class Customer(object):
             f"default_auto_renewal_profile_id={_default_auto_renewal_profile_id!s}, "
             f"maxioid={_maxioid!s}, "
             f"branding_theme_id={_branding_theme_id!s}, "
+            f"electronic_address_kind={_electronic_address_kind!s}, "
+            f"electronic_address_value={_electronic_address_value!s}, "
+            f"autopay_enrollment={_autopay_enrollment!s}, "
             f"additional_properties={_additional_properties!s}, "
             f")"
         )

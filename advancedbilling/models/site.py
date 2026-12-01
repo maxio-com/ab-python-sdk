@@ -55,6 +55,11 @@ class Site(object):
             subscriptions without a plan.
         portal_enabled (bool): Whether the Billing Portal is enabled for this site.
         test (bool): The model property of type bool.
+        entitlements_enabled (bool): Whether Entitlements is enabled for this site.
+        wallets_enabled (bool): Whether Wallets is enabled for this site.
+        accepted_payment_types (List[str]): Payment types accepted by this site, such
+            as `credit_card` or `bank_account`. The array is empty if no supported
+            payment type is available.
         additional_properties (Dict[str, object]): The additional properties for the
             model.
 
@@ -85,6 +90,9 @@ class Site(object):
         "planless_subscriptions_enabled": "planless_subscriptions_enabled",
         "portal_enabled": "portal_enabled",
         "test": "test",
+        "entitlements_enabled": "entitlements_enabled",
+        "wallets_enabled": "wallets_enabled",
+        "accepted_payment_types": "accepted_payment_types",
     }
 
     _optionals = [
@@ -110,6 +118,9 @@ class Site(object):
         "planless_subscriptions_enabled",
         "portal_enabled",
         "test",
+        "entitlements_enabled",
+        "wallets_enabled",
+        "accepted_payment_types",
     ]
 
     def __init__(
@@ -136,6 +147,9 @@ class Site(object):
         planless_subscriptions_enabled=APIHelper.SKIP,
         portal_enabled=APIHelper.SKIP,
         test=APIHelper.SKIP,
+        entitlements_enabled=APIHelper.SKIP,
+        wallets_enabled=APIHelper.SKIP,
+        accepted_payment_types=APIHelper.SKIP,
         additional_properties=None):
         """Initialize a Site instance."""
         # Initialize members of the class
@@ -185,6 +199,12 @@ class Site(object):
             self.portal_enabled = portal_enabled
         if test is not APIHelper.SKIP:
             self.test = test
+        if entitlements_enabled is not APIHelper.SKIP:
+            self.entitlements_enabled = entitlements_enabled
+        if wallets_enabled is not APIHelper.SKIP:
+            self.wallets_enabled = wallets_enabled
+        if accepted_payment_types is not APIHelper.SKIP:
+            self.accepted_payment_types = accepted_payment_types
 
         # Add additional model properties to the instance
         if additional_properties is None:
@@ -301,6 +321,18 @@ class Site(object):
             dictionary.get("test")\
             if "test" in dictionary.keys()\
                 else APIHelper.SKIP
+        entitlements_enabled =\
+            dictionary.get("entitlements_enabled")\
+            if "entitlements_enabled" in dictionary.keys()\
+                else APIHelper.SKIP
+        wallets_enabled =\
+            dictionary.get("wallets_enabled")\
+            if "wallets_enabled" in dictionary.keys()\
+                else APIHelper.SKIP
+        accepted_payment_types =\
+            dictionary.get("accepted_payment_types")\
+            if dictionary.get("accepted_payment_types")\
+                else APIHelper.SKIP
 
         # Clean out expected properties from dictionary
         additional_properties =\
@@ -329,6 +361,9 @@ class Site(object):
                    planless_subscriptions_enabled,
                    portal_enabled,
                    test,
+                   entitlements_enabled,
+                   wallets_enabled,
+                   accepted_payment_types,
                    additional_properties)
 
     def __repr__(self):
@@ -443,6 +478,21 @@ class Site(object):
             if hasattr(self, "test")
             else None
         )
+        _entitlements_enabled=(
+            self.entitlements_enabled
+            if hasattr(self, "entitlements_enabled")
+            else None
+        )
+        _wallets_enabled=(
+            self.wallets_enabled
+            if hasattr(self, "wallets_enabled")
+            else None
+        )
+        _accepted_payment_types=(
+            self.accepted_payment_types
+            if hasattr(self, "accepted_payment_types")
+            else None
+        )
         _additional_properties=self.additional_properties
         return (
             f"{self.__class__.__name__}("
@@ -468,6 +518,9 @@ class Site(object):
             f"planless_subscriptions_enabled={_planless_subscriptions_enabled!r}, "
             f"portal_enabled={_portal_enabled!r}, "
             f"test={_test!r}, "
+            f"entitlements_enabled={_entitlements_enabled!r}, "
+            f"wallets_enabled={_wallets_enabled!r}, "
+            f"accepted_payment_types={_accepted_payment_types!r}, "
             f"additional_properties={_additional_properties!r}, "
             f")"
         )
@@ -584,6 +637,21 @@ class Site(object):
             if hasattr(self, "test")
             else None
         )
+        _entitlements_enabled=(
+            self.entitlements_enabled
+            if hasattr(self, "entitlements_enabled")
+            else None
+        )
+        _wallets_enabled=(
+            self.wallets_enabled
+            if hasattr(self, "wallets_enabled")
+            else None
+        )
+        _accepted_payment_types=(
+            self.accepted_payment_types
+            if hasattr(self, "accepted_payment_types")
+            else None
+        )
         _additional_properties=self.additional_properties
         return (
             f"{self.__class__.__name__}("
@@ -609,6 +677,9 @@ class Site(object):
             f"planless_subscriptions_enabled={_planless_subscriptions_enabled!s}, "
             f"portal_enabled={_portal_enabled!s}, "
             f"test={_test!s}, "
+            f"entitlements_enabled={_entitlements_enabled!s}, "
+            f"wallets_enabled={_wallets_enabled!s}, "
+            f"accepted_payment_types={_accepted_payment_types!s}, "
             f"additional_properties={_additional_properties!s}, "
             f")"
         )

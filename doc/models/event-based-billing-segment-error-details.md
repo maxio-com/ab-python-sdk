@@ -1,9 +1,9 @@
 
-# Event Based Billing Segment Error
+# Event Based Billing Segment Error Details
 
 ## Structure
 
-`EventBasedBillingSegmentError`
+`EventBasedBillingSegmentErrorDetails`
 
 ## Fields
 
@@ -17,14 +17,17 @@
 ```python
 import jsonpickle
 
-from advancedbilling.models.event_based_billing_segment_error import EventBasedBillingSegmentError
+from advancedbilling.models.event_based_billing_segment_error_details import EventBasedBillingSegmentErrorDetails
 
-event_based_billing_segment_error = EventBasedBillingSegmentError(
+event_based_billing_segment_error_details = EventBasedBillingSegmentErrorDetails(
     segments={
         'key0': jsonpickle.decode('{"key1":"val1","key2":"val2"}'),
-        'key1': jsonpickle.decode('{"key1":"val1","key2":"val2"}')
+        'key1': jsonpickle.decode('{"key1":"val1","key2":"val2"}'),
+        'key2': jsonpickle.decode('{"key1":"val1","key2":"val2"}')
     },
     price_point=[
+        'price_point4',
+        'price_point5',
         'price_point6'
     ]
 )

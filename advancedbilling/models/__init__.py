@@ -243,7 +243,7 @@ __all__ = [
     "entity_identifier_kind",
     "errors",
     "event",
-    "event_based_billing_segment_error",
+    "event_based_billing_segment_error_details",
     "event_key",
     "event_response",
     "expiration_interval_unit",

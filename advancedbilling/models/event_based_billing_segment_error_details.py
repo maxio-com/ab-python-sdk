@@ -8,8 +8,8 @@ This file was automatically generated for Maxio by APIMATIC v3.0 (
 from advancedbilling.api_helper import APIHelper
 
 
-class EventBasedBillingSegmentError(object):
-    """Implementation of the 'Event Based Billing Segment Error' model.
+class EventBasedBillingSegmentErrorDetails(object):
+    """Implementation of the 'Event Based Billing Segment Error Details' model.
 
     Attributes:
         segments (Dict[str, Any]): The key of the object would be a number (an index
@@ -38,7 +38,7 @@ class EventBasedBillingSegmentError(object):
         segments=APIHelper.SKIP,
         price_point=APIHelper.SKIP,
         additional_properties=None):
-        """Initialize a EventBasedBillingSegmentError instance."""
+        """Initialize a EventBasedBillingSegmentErrorDetails instance."""
         # Initialize members of the class
         if segments is not APIHelper.SKIP:
             self.segments = segments
