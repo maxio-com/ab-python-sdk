@@ -9,6 +9,7 @@ __all__ = [
     "error_list_response_exception",
     "error_string_map_response_exception",
     "event_based_billing_list_segments_errors_exception",
+    "event_based_billing_segment_exception",
     "event_based_billing_segment_write_error_response_exception",
     "product_price_point_error_response_exception",
     "proforma_bad_request_error_response_exception",

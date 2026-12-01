@@ -26,6 +26,9 @@ from advancedbilling.exceptions.api_exception import (
 from advancedbilling.exceptions.event_based_billing_list_segments_errors_exception import (  # noqa: E501
     EventBasedBillingListSegmentsErrorsException,
 )
+from advancedbilling.exceptions.event_based_billing_segment_exception import (
+    EventBasedBillingSegmentException,
+)
 from advancedbilling.exceptions.event_based_billing_segment_write_error_response_exception import (  # noqa: E501
     EventBasedBillingSegmentWriteErrorResponseException,
 )
@@ -424,7 +427,7 @@ class EventsBasedBillingSegmentsController(BaseController):
             .local_error_template("422",
                 "HTTP Response Not OK. Status code: {$statusCode}. Response: '{$respo"
                 "nse.body}'.",
-                APIException),
+                EventBasedBillingSegmentException),
         ).execute()
 
     def bulk_update_segments(self,
@@ -498,5 +501,5 @@ class EventsBasedBillingSegmentsController(BaseController):
             .local_error_template("422",
                 "HTTP Response Not OK. Status code: {$statusCode}. Response: '{$respo"
                 "nse.body}'.",
-                APIException),
+                EventBasedBillingSegmentException),
         ).execute()
