@@ -5,14 +5,21 @@ This file was automatically generated for Maxio by APIMATIC v3.0 (
 """
 
 # ruff: noqa: E501
-class EventBasedBillingSegmentError(object):
-    """Implementation of the 'Event Based Billing Segment Error' model.
+from advancedbilling.models.wallet_product import (
+    WalletProduct,
+)
+
+
+class CreateWalletProductRequest(object):
+    """Implementation of the 'Create Wallet Product Request' model.
+
+    Does not accept `product_family_id`: a Wallet Product never belongs to a product
+    family. The underlying endpoint accepts the param, but only to reject it; sending
+    one returns `422` ("Product family cannot be set on a wallet product") rather
+    than silently ignoring it.
 
     Attributes:
-        segments (Dict[str, Any]): The key of the object would be a number (an index
-            in the request array) where the error occurred. In the value object, the
-            key represents the field and the value is an array with error messages.
-            In most cases, this object would contain just one key.
+        wallet_product (WalletProduct): The model property of type WalletProduct.
         additional_properties (Dict[str, object]): The additional properties for the
             model.
 
@@ -20,16 +27,16 @@ class EventBasedBillingSegmentError(object):
 
     # Create a mapping from Model property names to API property names
     _names = {
-        "segments": "segments",
+        "wallet_product": "wallet_product",
     }
 
     def __init__(
         self,
-        segments=None,
+        wallet_product=None,
         additional_properties=None):
-        """Initialize a EventBasedBillingSegmentError instance."""
+        """Initialize a CreateWalletProductRequest instance."""
         # Initialize members of the class
-        self.segments = segments
+        self.wallet_product = wallet_product
 
         # Add additional model properties to the instance
         if additional_properties is None:
@@ -54,37 +61,37 @@ class EventBasedBillingSegmentError(object):
             return None
 
         # Extract variables from the dictionary
-        segments =\
-            dictionary.get("segments")\
-            if dictionary.get("segments")\
-                else None
+        wallet_product =\
+            WalletProduct.from_dictionary(
+                dictionary.get("wallet_product"))\
+                if dictionary.get("wallet_product") else None
 
         # Clean out expected properties from dictionary
         additional_properties =\
             {k: v for k, v in dictionary.items() if k not in cls._names.values()}
 
         # Return an object of this model
-        return cls(segments,
+        return cls(wallet_product,
                    additional_properties)
 
     def __repr__(self):
         """Return a unambiguous string representation."""
-        _segments=self.segments
+        _wallet_product=self.wallet_product
         _additional_properties=self.additional_properties
         return (
             f"{self.__class__.__name__}("
-            f"segments={_segments!r}, "
+            f"wallet_product={_wallet_product!r}, "
             f"additional_properties={_additional_properties!r}, "
             f")"
         )
 
     def __str__(self):
         """Return a human-readable string representation."""
-        _segments=self.segments
+        _wallet_product=self.wallet_product
         _additional_properties=self.additional_properties
         return (
             f"{self.__class__.__name__}("
-            f"segments={_segments!s}, "
+            f"wallet_product={_wallet_product!s}, "
             f"additional_properties={_additional_properties!s}, "
             f")"
         )

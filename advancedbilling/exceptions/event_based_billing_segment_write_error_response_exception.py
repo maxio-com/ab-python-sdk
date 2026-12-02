@@ -11,9 +11,9 @@ from advancedbilling.exceptions.api_exception import (
 )
 
 
-class EventBasedBillingSegmentErrorsException(APIException):
+class EventBasedBillingSegmentWriteErrorResponseException(APIException):
     def __init__(self, reason, response):
-        """Initialize EventBasedBillingSegmentErrorsException object.
+        """Initialize EventBasedBillingSegmentWriteErrorResponseException object.
 
         Args:
             reason (string): The reason (or error message) for the Exception
@@ -21,7 +21,8 @@ class EventBasedBillingSegmentErrorsException(APIException):
             response (HttpResponse): The HttpResponse of the API call.
 
         """
-        super(EventBasedBillingSegmentErrorsException, self).__init__(reason, response)
+        super(EventBasedBillingSegmentWriteErrorResponseException,
+              self).__init__(reason, response)
         dictionary = APIHelper.json_deserialize(self.response.text)
         if isinstance(dictionary, dict):
             self.unbox(dictionary)
